@@ -248,23 +248,6 @@
                 </p>
             </details>
         </section>
-
-        <!-- Inclusive recruitment statement -->
-        <section class="ack" aria-labelledby="recruitment-heading">
-            <h2 id="recruitment-heading">Inclusive recruitment</h2>
-            <p>
-                BrightPath welcomes applications from Aboriginal and Torres Strait
-                Islander peoples. We recognise that First Nations knowledge, community
-                connection and leadership strengthen the learning experiences we build,
-                and we are committed to removing barriers in our recruitment process
-                rather than asking candidates to work around them.
-            </p>
-            <p>
-                If you would like to discuss the role with an Aboriginal or Torres
-                Strait Islander staff member before applying, ask us and we will
-                arrange that conversation.
-            </p>
-        </section>
     </div>
 </main>
 
