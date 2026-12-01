@@ -891,22 +891,6 @@ figcaption {
     color: var(--brand-dark);
 }
 
-.inclusion {
-    border-left: 6px solid var(--brand);
-}
-
-.ack {
-    margin: 1rem 0 0;
-    padding: 1rem 1.25rem;
-    border: 1px solid #e6e0c2;
-    border-radius: var(--radius-sm);
-    background-color: #faf7e6;
-}
-
-.ack p:last-child {
-    margin-bottom: 0;
-}
-
 /* --------------------------------------------------------------------------
    14. Site footer
    -------------------------------------------------------------------------- */
