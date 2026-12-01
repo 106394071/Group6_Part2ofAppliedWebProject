@@ -8,6 +8,7 @@
     <title>Apply for a Job | Brightpath</title>
     <link rel="stylesheet" href="styles/styles.css">
 </head>
+<body>
 <?php
 include("header.inc");
 include("nav.inc");
@@ -169,3 +170,4 @@ include("nav.inc");
 <?php
 include("footer.inc");
 ?>
+</body>

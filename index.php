@@ -7,6 +7,7 @@
     <title>Homepage</title>
     <link id="logo" rel="stylesheet" href="styles/styles.css">
 </head>
+<body>
 <?php
 include("header.inc");
 include("nav.inc");
@@ -58,3 +59,4 @@ include("nav.inc");
 <?php
 include("footer.inc");
 ?>
+</body>
