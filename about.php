@@ -1,10 +1,8 @@
 <?php
 require_once __DIR__ . "/settings.php";
 
-// Retrieve group member contributions
-$sql = "SELECT member_name,
-               project1_contribution,
-               project2_contribution
+// Retrieve group member information
+$sql = "SELECT member_name, role, contribution
         FROM about
         ORDER BY member_id ASC";
 
@@ -14,6 +12,7 @@ if (!$result) {
     die("Error retrieving member information: " . mysqli_error($conn));
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -89,13 +88,13 @@ if (!$result) {
 
                     <dd>
                         <p class="contrib">
-                            <strong>Project 1:</strong>
-                            <?php echo htmlspecialchars($row['project1_contribution']); ?>
+                            <strong>Role:</strong>
+                            <?php echo htmlspecialchars($row['role']); ?>
                         </p>
 
                         <p class="contrib">
-                            <strong>Project 2:</strong>
-                            <?php echo htmlspecialchars($row['project2_contribution']); ?>
+                            <strong>Contribution:</strong>
+                            <?php echo htmlspecialchars($row['contribution']); ?>
                         </p>
                     </dd>
 
