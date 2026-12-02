@@ -1,54 +1,79 @@
-CREATE DATABASE IF NOT EXISTS `project2`
-  DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+-- ============================================================
+-- BrightPath recruitment website - database schema
+-- COS10026 Web Technology Project, Group 6, Part 2
+--
+-- How to use this file:
+--   phpMyAdmin  ->  Import tab  ->  choose this file  ->  Go
+--   or from a terminal:   mysql -u root < database.sql
+--
+-- If you have already created these tables, delete the old database
+-- first (DROP DATABASE project2;) or you will get a
+-- "table already exists" error.
+-- ============================================================
 
-USE `project2`;
+CREATE DATABASE IF NOT EXISTS project2;
+USE project2;
 
-CREATE TABLE `about` (
-  `member_id` int(11) NOT NULL AUTO_INCREMENT,
-  `student_id` varchar(20) NOT NULL,
-  `member_name` varchar(100) NOT NULL,
-  `role` varchar(100) NOT NULL,
-  `contribution` text NOT NULL,
-  PRIMARY KEY (`member_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- ------------------------------------------------------------
+-- about: the four group members, their role and what each of
+-- them built in Project 1 and Project 2.
+-- ------------------------------------------------------------
+CREATE TABLE about (
+    member_id    INT           NOT NULL AUTO_INCREMENT,
+    student_id   VARCHAR(20)   NOT NULL,
+    member_name  VARCHAR(100)  NOT NULL,
+    role         VARCHAR(100)  NOT NULL,
+    contribution TEXT          NOT NULL,
+    PRIMARY KEY (member_id)
+);
 
-CREATE TABLE `eoi` (
-  `eoi_number` int(11) NOT NULL AUTO_INCREMENT,
-  `job_reference` char(5) NOT NULL,
-  `first_name` varchar(20) NOT NULL,
-  `last_name` varchar(20) NOT NULL,
-  `date_of_birth` date NOT NULL,
-  `gender` varchar(20) NOT NULL,
-  `street_address` varchar(40) NOT NULL,
-  `suburb_town` varchar(40) NOT NULL,
-  `state` varchar(3) NOT NULL,
-  `postcode` varchar(4) NOT NULL,
-  `email` varchar(255) NOT NULL,
-  `phone` varchar(12) NOT NULL,
-  `skills` text NOT NULL,
-  `other_skills` text DEFAULT NULL,
-  `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
-  PRIMARY KEY (`eoi_number`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- ------------------------------------------------------------
+-- eoi: one row per Expression of Interest submitted through
+-- apply.php. eoi_number is the number we show to the applicant.
+-- ------------------------------------------------------------
+CREATE TABLE eoi (
+    eoi_number      INT          NOT NULL AUTO_INCREMENT,
+    job_reference   CHAR(5)      NOT NULL,
+    first_name      VARCHAR(20)  NOT NULL,
+    last_name       VARCHAR(20)  NOT NULL,
+    date_of_birth   DATE         NOT NULL,
+    gender          VARCHAR(20)  NOT NULL,
+    street_address  VARCHAR(40)  NOT NULL,
+    suburb_town     VARCHAR(40)  NOT NULL,
+    state           VARCHAR(3)   NOT NULL,
+    postcode        VARCHAR(4)   NOT NULL,
+    email           VARCHAR(255) NOT NULL,
+    phone           VARCHAR(12)  NOT NULL,
+    skills          TEXT         NOT NULL,
+    other_skills    TEXT,
+    status          ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New',
+    PRIMARY KEY (eoi_number)
+);
 
-CREATE TABLE `jobs` (
-  `job_reference` char(5) NOT NULL,
-  `job_title` varchar(100) NOT NULL,
-  `job_description` text NOT NULL,
-  `salary_range` varchar(50) NOT NULL,
-  `reports_to` varchar(100) NOT NULL,
-  `responsibilities` text NOT NULL,
-  `essential_requirements` text NOT NULL,
-  `preferable_requirements` text DEFAULT NULL,
-  `status` varchar(20) NOT NULL,
-  PRIMARY KEY (`job_reference`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- ------------------------------------------------------------
+-- jobs: the vacancies shown on jobs.php. The column names match
+-- the fields used on the Jobs page.
+-- ------------------------------------------------------------
+CREATE TABLE jobs (
+    job_reference           CHAR(5)      NOT NULL,
+    job_title               VARCHAR(100) NOT NULL,
+    job_description         TEXT         NOT NULL,
+    salary_range            VARCHAR(50)  NOT NULL,
+    reports_to              VARCHAR(100) NOT NULL,
+    responsibilities        TEXT         NOT NULL,
+    essential_requirements  TEXT         NOT NULL,
+    preferable_requirements TEXT,
+    status                  VARCHAR(20)  NOT NULL,
+    PRIMARY KEY (job_reference)
+);
 
-CREATE TABLE `users` (
-  `user_id` int(11) NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  PRIMARY KEY (`user_id`),
-  UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- ------------------------------------------------------------
+-- users: HR manager accounts used by login.php to protect
+-- manage.php. The username must be unique.
+-- ------------------------------------------------------------
+CREATE TABLE users (
+    user_id  INT          NOT NULL AUTO_INCREMENT,
+    username VARCHAR(50)  NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (user_id)
+);
