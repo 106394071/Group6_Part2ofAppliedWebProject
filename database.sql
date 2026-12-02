@@ -1,48 +1,20 @@
--- phpMyAdmin SQL Dump
--- version 5.2.3
--- https://www.phpmyadmin.net/
---
--- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th10 18, 2026 lúc 05:21 PM
--- Phiên bản máy phục vụ: 10.11.16-MariaDB
--- Phiên bản PHP: 8.5.12
+CREATE DATABASE IF NOT EXISTS `project2`
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Cơ sở dữ liệu: `project2`
---
-
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `about`
---
+USE `project2`;
 
 CREATE TABLE `about` (
-  `member_id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL AUTO_INCREMENT,
   `student_id` varchar(20) NOT NULL,
   `member_name` varchar(100) NOT NULL,
   `role` varchar(100) NOT NULL,
-  `contribution` text NOT NULL
+  `contribution` text NOT NULL,
+  PRIMARY KEY (`member_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `eoi`
---
-
 CREATE TABLE `eoi` (
-  `eoi_number` int(11) NOT NULL,
+  `eoi_number` int(11) NOT NULL AUTO_INCREMENT,
   `job_reference` char(5) NOT NULL,
   `first_name` varchar(20) NOT NULL,
   `last_name` varchar(20) NOT NULL,
@@ -56,14 +28,9 @@ CREATE TABLE `eoi` (
   `phone` varchar(12) NOT NULL,
   `skills` text NOT NULL,
   `other_skills` text DEFAULT NULL,
-  `status` enum('New','Current','Final') NOT NULL DEFAULT 'New'
+  `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
+  PRIMARY KEY (`eoi_number`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `jobs`
---
 
 CREATE TABLE `jobs` (
   `job_reference` char(5) NOT NULL,
@@ -74,73 +41,14 @@ CREATE TABLE `jobs` (
   `responsibilities` text NOT NULL,
   `essential_requirements` text NOT NULL,
   `preferable_requirements` text DEFAULT NULL,
-  `status` varchar(20) NOT NULL
+  `status` varchar(20) NOT NULL,
+  PRIMARY KEY (`job_reference`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `users`
---
 
 CREATE TABLE `users` (
-  `user_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
-  `password` varchar(255) NOT NULL
+  `password` varchar(255) NOT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `username` (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Chỉ mục cho các bảng đã đổ
---
-
---
--- Chỉ mục cho bảng `about`
---
-ALTER TABLE `about`
-  ADD PRIMARY KEY (`member_id`);
-
---
--- Chỉ mục cho bảng `eoi`
---
-ALTER TABLE `eoi`
-  ADD PRIMARY KEY (`eoi_number`);
-
---
--- Chỉ mục cho bảng `jobs`
---
-ALTER TABLE `jobs`
-  ADD PRIMARY KEY (`job_reference`);
-
---
--- Chỉ mục cho bảng `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`user_id`),
-  ADD UNIQUE KEY `username` (`username`);
-
---
--- AUTO_INCREMENT cho các bảng đã đổ
---
-
---
--- AUTO_INCREMENT cho bảng `about`
---
-ALTER TABLE `about`
-  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho bảng `eoi`
---
-ALTER TABLE `eoi`
-  MODIFY `eoi_number` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT cho bảng `users`
---
-ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
-COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
