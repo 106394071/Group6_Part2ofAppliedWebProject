@@ -14,24 +14,13 @@
     <meta name="description"
         content="BrightPath is an Australian educational technology company building accessible digital learning tools and inclusive online classrooms.">
     <title>Home | BrightPath Educational Technology</title>
-    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/styles.css?v=4">
     <style>
         /* Embedded CSS — Home page only.
-           The search box sits inside the cream hero, so it needs its own button
-           treatment, and the statistics band gets a soft page-specific wash. */
-        .hero .search-form button {
-            padding: 0.65rem 1.4rem;
-            border: 0;
-            border-radius: 999px;
-            background-color: #263d35;
-            color: #ffffff;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .hero .search-form button:hover {
-            background-color: #477b64;
+           The hero search box is narrower than the one on the Jobs page, and the
+           note underneath it needs tighter spacing than normal body copy. */
+        .hero .search-form {
+            max-width: 32rem;
         }
 
         .hero__note {
@@ -55,8 +44,8 @@
             </p>
 
             <form class="search-form" action="jobs.php" method="get" role="search">
-                <label for="keyword">Search for a job title</label>
-                <input id="keyword" name="keyword" type="search" placeholder="e.g. Web Developer" autocomplete="off">
+                <label for="q">Search for a job title</label>
+                <input id="q" name="q" type="search" placeholder="e.g. Web Developer" autocomplete="off">
                 <button type="submit">Search jobs</button>
             </form>
 

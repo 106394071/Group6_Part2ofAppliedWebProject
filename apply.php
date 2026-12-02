@@ -26,7 +26,7 @@ if (isset($_GET["ref"])) {
     <meta name="description"
         content="Apply for a role at BrightPath. Complete the online application form with your details, address and skills.">
     <title>Apply | BrightPath Careers</title>
-    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/styles.css?v=4">
     <style>
         /* Embedded CSS — Apply page only.
            The reference field is the field applicants most often get wrong, so
@@ -37,13 +37,6 @@ if (isset($_GET["ref"])) {
             font-size: 1rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-        }
-
-        .field-hint {
-            display: block;
-            margin-top: 0.3rem;
-            color: #4c5d55;
-            font-size: 0.88rem;
         }
     </style>
 </head>

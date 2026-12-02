@@ -1,0 +1,8 @@
+# Make browsers revalidate the stylesheet instead of reusing a cached copy.
+# Without this, an edited styles.css can keep showing the old design until a
+# hard refresh (Ctrl + F5).
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>

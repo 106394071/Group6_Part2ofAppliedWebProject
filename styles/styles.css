@@ -71,7 +71,12 @@ html {
     scroll-behavior: smooth;
 }
 
+/* The body is a column so short pages still push the footer to the bottom
+   of the viewport instead of leaving it floating under the content. */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     background-color: var(--page);
     color: var(--ink);
@@ -269,10 +274,45 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
+/* Account area: shown only while a manager is signed in. */
+.main-nav__item--account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+/* A light chip so the name stays readable on the dark green bar
+   (white text on rgba white 0.16 over #263d35 is well above the AA ratio). */
+.main-nav__user {
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Log out: outlined pill, white text, so it reads as an action
+   without competing with the amber current-page pill. */
+.main-nav__link--outline {
+    background-color: transparent;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.main-nav__link--outline:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--brand-dark);
+}
+
 /* --------------------------------------------------------------------------
    7. Page layout
    -------------------------------------------------------------------------- */
 main {
+    flex: 1 0 auto;
     padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 3rem;
 }
 
@@ -464,6 +504,29 @@ tfoot td {
     border: 1px solid #8d99a8;
     border-radius: var(--radius-sm);
     font: inherit;
+}
+
+.search-form button {
+    padding: 0.65rem 1.4rem;
+    border: 1px solid var(--brand-dark);
+    border-radius: var(--radius-pill);
+    background-color: var(--brand-dark);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.search-form button:hover {
+    background-color: var(--brand);
+}
+
+/* "3 vacancies found for ..." message under the Jobs search bar. */
+.search-summary {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
 }
 
 /* Statistics strip (Home). */
@@ -663,6 +726,14 @@ details p {
     max-width: var(--measure);
 }
 
+/* Small helper text under a form field. */
+.field-hint {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
 .required-note {
     margin-bottom: 1.25rem;
     font-size: 0.95rem;
@@ -704,6 +775,8 @@ details p {
 .apply-form input[type="text"],
 .apply-form input[type="email"],
 .apply-form input[type="tel"],
+.apply-form input[type="password"],
+.apply-form input[type="search"],
 .apply-form select,
 .apply-form textarea {
     display: block;
@@ -758,12 +831,15 @@ details p {
     padding: 0;
 }
 
+/* The action row: buttons and button-style links line up on one centred row.
+   No top border, because on pages with two forms the lines landed in
+   odd places between sections. */
 .form-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.75rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--line);
+    margin-top: 0.75rem;
 }
 
 .apply-form button {
@@ -892,9 +968,115 @@ figcaption {
 }
 
 /* --------------------------------------------------------------------------
+   13b. Manager pages (login.php, manage.php)
+   -------------------------------------------------------------------------- */
+.manager-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.manager-actions p {
+    margin: 0;
+    max-width: none;
+}
+
+/* The manager page has its own <h3> blocks between the two forms; without
+   this they sit flush against the buttons above them. */
+.apply-panel > h3 {
+    margin-top: 1.75rem;
+}
+
+.apply-panel > .table-wrap {
+    margin-top: 0.5rem;
+}
+
+/* Status and error messages that follow a form in the manager page. */
+.apply-panel > p[role="status"],
+.apply-panel > p[role="alert"],
+.apply-panel > div[role="alert"] {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-soft);
+}
+
+.apply-panel > div[role="alert"] {
+    border-left-color: var(--danger);
+    background-color: #fdf2f2;
+}
+
+/* Plain message that follows a form (for example "No matching EOI records"). */
+.apply-panel form + p {
+    margin-top: 1rem;
+}
+
+/* A link that looks like a button: Log Out, Show All EOIs. */
+.reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--brand-dark);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    color: var(--brand-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.reset-btn:hover {
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+/* The EOI table has eight columns, so its type and padding are smaller. */
+.eoi-table {
+    font-size: 0.92rem;
+}
+
+.eoi-table th,
+.eoi-table td {
+    padding: 0.6rem 0.65rem;
+}
+
+.eoi-table form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.eoi-table select {
+    padding: 0.3rem 0.4rem;
+    border: 1px solid #8d99a8;
+    border-radius: var(--radius-sm);
+    font: inherit;
+}
+
+.eoi-table button {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--brand-dark);
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-dark);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
    14. Site footer
    -------------------------------------------------------------------------- */
 .site-footer {
+    flex-shrink: 0;
     clear: both;
     margin-top: 2rem;
     padding: 1.75rem var(--gutter);

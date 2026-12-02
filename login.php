@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -26,7 +25,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($username === "" || $password === "") {
 
         $login_error = "Please enter both username and password.";
-
     } else {
 
         require_once __DIR__ . "/settings.php";
@@ -77,14 +75,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 header("Location: manage.php");
                 exit();
-
             } else {
 
                 $login_error = "Invalid username or password.";
             }
 
             mysqli_stmt_close($stmt);
-
         } else {
 
             error_log("Login query preparation failed: " . mysqli_error($conn));
@@ -108,12 +104,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <title>HR Manager Login | BrightPath</title>
 
-    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/styles.css?v=4">
 
     <style>
-        .apply-form input[type="password"] {
-            width: 100%;
-            box-sizing: border-box;
+        /* Embedded CSS — Login page only.
+           A login form has just two fields, so the panel is narrower than the
+           application form it borrows its styling from. */
+        .apply-panel {
+            max-width: 38rem;
         }
     </style>
 </head>
@@ -149,8 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     value="<?php echo htmlspecialchars($username, ENT_QUOTES, "UTF-8"); ?>"
                     autocomplete="username"
                     maxlength="50"
-                    required
-                >
+                    required>
             </div>
 
             <div class="form-field form-field--full">
@@ -161,8 +158,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     id="password"
                     name="password"
                     autocomplete="current-password"
-                    required
-                >
+                    required>
             </div>
 
             <div class="form-actions">
@@ -176,5 +172,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </main>
 
 <?php include __DIR__ . "/footer.inc"; ?>
-
-</html>

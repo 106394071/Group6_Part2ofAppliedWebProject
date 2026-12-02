@@ -1,18 +1,29 @@
 <?php
+/* about.php — About the group
+ * The member list is read from the about table, so contribution details can be
+ * updated in the database instead of the page. Group details, the group photo,
+ * the fun-facts table and the Acknowledgement of Country stay in the page,
+ * because they are not database records.
+ */
+
 require_once __DIR__ . "/settings.php";
 
-// Retrieve group member information
-$sql = "SELECT member_name, role, contribution
+$sql = "SELECT student_id, member_name, role, contribution, quote_native, quote_english
         FROM about
         ORDER BY member_id ASC";
 
 $result = mysqli_query($conn, $sql);
 
-if (!$result) {
-    die("Error retrieving member information: " . mysqli_error($conn));
+$member_error = false;
+$member_count = 0;
+
+if ($result) {
+    $member_count = mysqli_num_rows($result);
+} else {
+    // Do not print the database error: the visitor cannot act on it.
+    $member_error = true;
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,11 +33,9 @@ if (!$result) {
     <meta name="description"
         content="Meet Group 6, the student team behind the BrightPath recruitment website, and read each member's contribution to the project.">
     <title>About Us | BrightPath</title>
-    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/styles.css?v=4">
     <style>
-        /* Embedded CSS — About page only.
-           The fun-facts table and the acknowledgement panel use accents that are
-           not repeated anywhere else on the site. */
+        /* Embedded CSS — About page only.*/
         .facts-table tbody tr:hover {
             background-color: #eaf1ec;
         }
@@ -34,14 +43,6 @@ if (!$result) {
         .facts-table td:last-child {
             color: #263d35;
             font-weight: 600;
-        }
-
-        .ack h2 {
-            color: #1b3b2f;
-        }
-
-        .ack p {
-            max-width: 74ch;
         }
     </style>
 </head>
@@ -76,37 +77,43 @@ if (!$result) {
     <section class="card" aria-labelledby="members-heading">
         <h2 id="members-heading">Meet our members</h2>
 
-        <dl class="member-list">
+        <?php if ($member_error): ?>
 
-            <?php if (mysqli_num_rows($result) > 0): ?>
+            <p role="alert">
+                Sorry, the member information is temporarily unavailable. Please try again later.
+            </p>
 
+        <?php elseif ($member_count === 0): ?>
+
+            <p>No member information has been added yet.</p>
+
+        <?php else: ?>
+
+            <dl class="member-list">
                 <?php while ($row = mysqli_fetch_assoc($result)): ?>
-
-                    <dt>
-                        <?php echo htmlspecialchars($row['member_name']); ?>
-                    </dt>
-
+                    <dt><?php echo htmlspecialchars($row["member_name"], ENT_QUOTES, "UTF-8"); ?></dt>
                     <dd>
-                        <p class="contrib">
-                            <strong>Role:</strong>
-                            <?php echo htmlspecialchars($row['role']); ?>
+                        <span class="student-id">Student ID: <?php echo htmlspecialchars($row["student_id"], ENT_QUOTES, "UTF-8"); ?></span>
+
+                        <p class="member-role">
+                            <?php echo htmlspecialchars($row["role"], ENT_QUOTES, "UTF-8"); ?>
                         </p>
 
                         <p class="contrib">
-                            <strong>Contribution:</strong>
-                            <?php echo htmlspecialchars($row['contribution']); ?>
+                            <?php echo htmlspecialchars($row["contribution"], ENT_QUOTES, "UTF-8"); ?>
                         </p>
+
+                        <blockquote lang="vi">
+                            <p>&ldquo;<?php echo htmlspecialchars($row["quote_native"], ENT_QUOTES, "UTF-8"); ?>&rdquo;</p>
+                            <span class="quote-translation" lang="en">
+                                English: &ldquo;<?php echo htmlspecialchars($row["quote_english"], ENT_QUOTES, "UTF-8"); ?>&rdquo;
+                            </span>
+                        </blockquote>
                     </dd>
-
                 <?php endwhile; ?>
+            </dl>
 
-            <?php else: ?>
-
-                <p>No member information found.</p>
-
-            <?php endif; ?>
-
-        </dl>
+        <?php endif; ?>
     </section>
 
     <!-- Group photo -->
@@ -117,7 +124,7 @@ if (!$result) {
             <img src="styles/images/member.jpg" alt="The four members of Group 6 together in a classroom"
                 width="1200" height="675">
             <figcaption>
-                Group 6 after a Saturday morning class.
+                Group 6 after a Saturday morning class at the Hawthorn campus.
             </figcaption>
         </figure>
     </section>
@@ -134,6 +141,7 @@ if (!$result) {
                         <th scope="col">Member</th>
                         <th scope="col">Dream job</th>
                         <th scope="col">Coding snack</th>
+                        <th scope="col">Home town</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -141,21 +149,25 @@ if (!$result) {
                         <th scope="row">Nguyen Hoang Minh Triet</th>
                         <td>Travel photographer</td>
                         <td>Iced coffee</td>
+                        <td>Ho Chi Minh City</td>
                     </tr>
                     <tr>
                         <th scope="row">Pham Nguyen Gia Hung</th>
-                        <td>Game developer</td>
+                        <td>Sports data analyst</td>
                         <td>Salted peanuts</td>
+                        <td>Da Nang</td>
                     </tr>
                     <tr>
                         <th scope="row">Pham Nguyen Duc Tuan</th>
-                        <td>Application & Cloud Security Engineer</td>
+                        <td>Application and cloud security engineer</td>
                         <td>Instant noodles</td>
+                        <td>Ha Noi</td>
                     </tr>
                     <tr>
                         <th scope="row">Nguyen Le Anh</th>
                         <td>Documentary filmmaker</td>
                         <td>Green mango with chilli salt</td>
+                        <td>Hue</td>
                     </tr>
                 </tbody>
             </table>
