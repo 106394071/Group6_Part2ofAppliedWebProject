@@ -1,10 +1,18 @@
 <?php
-/* about.php — About the group
- * Group details, member contributions for both project parts, the group photo,
- * a fun-facts table and our Acknowledgement of Country.
- * In Part 2 the member list will be loaded from the "about" table; the <dl>
- * structure below matches the fields that table will hold.
- */
+require_once __DIR__ . "/settings.php";
+
+// Retrieve group member contributions
+$sql = "SELECT member_name,
+               project1_contribution,
+               project2_contribution
+        FROM about
+        ORDER BY member_id ASC";
+
+$result = mysqli_query($conn, $sql);
+
+if (!$result) {
+    die("Error retrieving member information: " . mysqli_error($conn));
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -70,69 +78,35 @@
         <h2 id="members-heading">Meet our members</h2>
 
         <dl class="member-list">
-            <dt>Member 1: Nguyen Hoang Minh Triet</dt>
-            <dd>
-                <span class="student-id">Student ID: 106394673</span>
-                <p class="member-role">About page developer and backend analyst</p>
-                <p class="contrib"><strong>Project 1:</strong> Built the About page, including the group
-                    information, member profiles, multilingual quotes and the inclusion statement.</p>
-                <p class="contrib"><strong>Project 2:</strong> Wrote the backend features analysis and
-                    documentation, and is building the <code>about</code> table with the dynamic
-                    About page (CS26-23, CS26-27).</p>
-                <blockquote lang="vi">
-                    <p>&ldquo;C&oacute; c&ocirc;ng m&agrave;i s&#7855;t, c&oacute; ng&agrave;y n&ecirc;n kim.&rdquo;</p>
-                    <span class="quote-translation" lang="en">English: &ldquo;Practice makes perfect.&rdquo;</span>
-                </blockquote>
-            </dd>
 
-            <dt>Member 2: Pham Nguyen Gia Hung</dt>
-            <dd>
-                <span class="student-id">Student ID: 106394071</span>
-                <p class="member-role">Project lead, Home page developer and site styling</p>
-                <p class="contrib"><strong>Project 1:</strong> Built the Home page, the shared header,
-                    navigation and footer styling, and deployed the site to GitHub Pages
-                    (CS26-11, CS26-13).</p>
-                <p class="contrib"><strong>Project 2:</strong> Refactored the shared HTML into
-                    <code>header.inc</code>, <code>nav.inc</code> and <code>footer.inc</code>, and is
-                    building the application handler <code>process_eoi.php</code> (CS26-20, CS26-24).
-                </p>
-                <blockquote lang="vi">
-                    <p>&ldquo;&#272;i m&#7897;t ng&agrave;y &dstrok;&agrave;ng, h&#7885;c m&#7897;t s&agrave;ng kh&ocirc;n.&rdquo;</p>
-                    <span class="quote-translation" lang="en">English: &ldquo;Travel broadens the mind.&rdquo;</span>
-                </blockquote>
-            </dd>
+            <?php if (mysqli_num_rows($result) > 0): ?>
 
-            <dt>Member 3: Pham Nguyen Duc Tuan</dt>
-            <dd>
-                <span class="student-id">Student ID: 106394084</span>
-                <p class="member-role">Application form and HR management developer</p>
-                <p class="contrib"><strong>Project 1:</strong> Built the Apply page and defined the HTML5
-                    validation rules for every field (CS26-15).</p>
-                <p class="contrib"><strong>Project 2:</strong> Configured <code>settings.php</code> and the
-                    database tables, and is building the HR manager login and
-                    <code>manage.php</code> (CS26-21, CS26-26).
-                </p>
-                <blockquote lang="vi">
-                    <p>&ldquo;Th&#7845;t b&#7841;i l&agrave; m&#7865; th&agrave;nh c&ocirc;ng.&rdquo;</p>
-                    <span class="quote-translation" lang="en">English: &ldquo;Failure is the mother of success.&rdquo;</span>
-                </blockquote>
-            </dd>
+                <?php while ($row = mysqli_fetch_assoc($result)): ?>
 
-            <dt>Member 4: Nguyen Le Anh</dt>
-            <dd>
-                <span class="student-id">Student ID: 106679338</span>
-                <p class="member-role">Jobs page developer</p>
-                <p class="contrib"><strong>Project 1:</strong> Built the Jobs page, including the three job
-                    descriptions, the sidebar panel and the ordered and unordered lists
-                    (CS26-14).</p>
-                <p class="contrib"><strong>Project 2:</strong> Organised the project file structure and is
-                    building the database-driven Jobs page with its search bar
-                    (CS26-22, CS26-25).</p>
-                <blockquote lang="vi">
-                    <p>&ldquo;M&#7897;t c&acirc;y l&agrave;m ch&#7859;ng n&ecirc;n non, ba c&acirc;y ch&#7909;m l&#7841;i n&ecirc;n h&ograve;n n&uacute;i cao.&rdquo;</p>
-                    <span class="quote-translation" lang="en">English: &ldquo;Many hands make light work.&rdquo;</span>
-                </blockquote>
-            </dd>
+                    <dt>
+                        <?php echo htmlspecialchars($row['member_name']); ?>
+                    </dt>
+
+                    <dd>
+                        <p class="contrib">
+                            <strong>Project 1:</strong>
+                            <?php echo htmlspecialchars($row['project1_contribution']); ?>
+                        </p>
+
+                        <p class="contrib">
+                            <strong>Project 2:</strong>
+                            <?php echo htmlspecialchars($row['project2_contribution']); ?>
+                        </p>
+                    </dd>
+
+                <?php endwhile; ?>
+
+            <?php else: ?>
+
+                <p>No member information found.</p>
+
+            <?php endif; ?>
+
         </dl>
     </section>
 

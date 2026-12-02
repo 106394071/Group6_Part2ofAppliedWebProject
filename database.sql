@@ -49,8 +49,8 @@ CREATE TABLE eoi (
     status          ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New',
     PRIMARY KEY (eoi_number)
 );
-
--- ------------------------------------------------------------
+da1e1c5e5f1fb6
+-------------
 -- jobs: the vacancies shown on jobs.php. The column names match
 -- the fields used on the Jobs page.
 -- ------------------------------------------------------------
@@ -77,3 +77,4 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     PRIMARY KEY (user_id)
 );
+ DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
