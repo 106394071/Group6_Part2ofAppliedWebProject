@@ -10,8 +10,53 @@ CREATE TABLE `about` (
   `member_name` varchar(100) NOT NULL,
   `role` varchar(100) NOT NULL,
   `contribution` text NOT NULL,
+  `project1_contribution` text DEFAULT NULL,
+  `project2_contribution` text DEFAULT NULL,
   PRIMARY KEY (`member_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about`
+(
+  `student_id`,
+  `member_name`,
+  `role`,
+  `contribution`,
+  `project1_contribution`,
+  `project2_contribution`
+)
+VALUES
+(
+  '',
+  'Pham Nguyen Gia Hung',
+  '',
+  '',
+  'Developed index.html (Homepage).',
+  'Developed EOI submission, POST processing, server-side validation, sanitisation and automatic EOI number generation.'
+),
+(
+  '',
+  'Nguyen Le Anh',
+  '',
+  '',
+  'Developed jobs.html (Jobs Page).',
+  'Developed the jobs table, dynamic job retrieval and job search.'
+),
+(
+  '',
+  'Nguyen Hoang Minh Triet',
+  '',
+  '',
+  'Developed about.html (About Page).',
+  'Developed the dynamic About Page, database integration and tested page functionality and navigation.'
+),
+(
+  '',
+  'Pham Nguyen Duc Tuan',
+  '',
+  '',
+  'Developed apply.html (Apply Page).',
+  'Developed administrator authentication, session management and EOI management features.'
+);
 
 CREATE TABLE `eoi` (
   `eoi_number` int(11) NOT NULL AUTO_INCREMENT,
