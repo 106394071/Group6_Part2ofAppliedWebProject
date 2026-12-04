@@ -43,21 +43,6 @@ with `password_verify()`.
 | `settings.php` | Database connection details |
 | `database.sql` | Schema and starting data |
 | `styles/styles.css` | The single external stylesheet for the whole site |
-| `docs/` | One explanation document per member, for the interview |
-| `docs/presentation/` | The Week 12 slide deck and the speaking script |
-
-## Documentation
-
-The `docs/` folder has one file per member, explaining the code that member
-built: `01-Hung-EOI-Processing.md`, `02-Triet-About-Page.md`,
-`03-Tuan-Login-and-Manage.md` and `04-Anh-Jobs-and-Search.md`. Each one covers
-what the task was, how the code works line by line, a demo script and the
-questions most likely to be asked.
-
-The `docs/presentation/` folder holds the 10-minute deck
-(`BrightPath-Group6-Presentation.pptx`, 13 slides, with speaker notes on every
-slide) and `PRESENTATION-SCRIPT.md`, which contains the timing plan, what each
-person says, what to click, and what to do if a demo fails.
 
 ## Technical notes
 
